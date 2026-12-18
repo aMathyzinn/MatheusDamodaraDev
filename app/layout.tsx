@@ -1,22 +1,24 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Archivo, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import SmoothScroll from '@/components/SmoothScroll'
 import './globals.css'
 
-const geist = Geist({
+// Uma família só: larga nos títulos, normal nos textos (eixo de largura)
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  preload: false, // só aparece nas áreas técnicas, que abrem ao clicar
 });
 
 export const metadata: Metadata = {
-  title: 'Matheus Damodara',
-  description: 'Full-Stack Developer & DevOps Engineer. Building scalable applications, infrastructure and developer tools.',
-  keywords: ['Full-Stack Developer', 'DevOps', 'Node.js', 'React', 'Next.js', 'AWS', 'Kubernetes', 'Freelance Developer', 'Consultoria Tech'],
+  title: 'Matheus Damodara | Criação de sites, sistemas e aplicativos',
+  description: 'Crio sites, lojas, painéis de gestão, aplicativos e automações para o seu negócio. Conte sua ideia e peça um orçamento pelo WhatsApp.',
+  keywords: ['criação de sites', 'desenvolvimento de sites', 'criar aplicativo', 'painel de gestão', 'dashboard', 'automação', 'desenvolvedor freelancer', 'Full-Stack', 'DevOps'],
   authors: [{ name: 'Matheus Damodara' }],
   creator: 'Matheus Damodara',
   manifest: '/site.webmanifest',
@@ -28,22 +30,22 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     url: 'https://damodara.xyz',
-    title: 'Matheus Damodara',
-    description: 'Full-Stack Developer & DevOps Engineer. Building scalable applications, infrastructure and developer tools.',
+    title: 'Matheus Damodara | Criação de sites, sistemas e aplicativos',
+    description: 'Crio sites, lojas, painéis de gestão, aplicativos e automações para o seu negócio. Conte sua ideia e peça um orçamento pelo WhatsApp.',
     siteName: 'Matheus Damodara',
     images: [
       {
         url: '/og/og.png',
         width: 1200,
         height: 630,
-        alt: 'Matheus Damodara - Portfolio',
+        alt: 'Matheus Damodara: crio sites, sistemas e aplicativos para o seu negócio',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Matheus Damodara',
-    description: 'Full-Stack Developer & DevOps Engineer. Building scalable applications, infrastructure and developer tools.',
+    title: 'Matheus Damodara | Criação de sites, sistemas e aplicativos',
+    description: 'Crio sites, lojas, painéis de gestão, aplicativos e automações para o seu negócio. Conte sua ideia e peça um orçamento pelo WhatsApp.',
     images: ['/og/og.png'],
   },
   icons: {
@@ -82,7 +84,7 @@ export default function RootLayout({
               "name": "Matheus Damodara",
               "url": "https://damodara.xyz",
               "image": "https://damodara.xyz/images/matheusdamodara.webp",
-              "jobTitle": "Full-Stack Developer & DevOps Engineer",
+              "jobTitle": "Desenvolvedor de sites, sistemas e aplicativos",
               "sameAs": [
                 "https://github.com/aMathyzinn",
                 "https://www.linkedin.com/in/matheus-damodara-a866a9362/"
@@ -91,11 +93,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`} suppressHydrationWarning>
-        <SmoothScroll>
-          {children}
-          <Analytics />
-        </SmoothScroll>
+      <body className={`${archivo.variable} ${geistMono.variable} font-sans antialiased`} suppressHydrationWarning>
+        {children}
+        <Analytics />
       </body>
     </html>
   )

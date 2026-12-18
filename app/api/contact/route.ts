@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { PROJECT_TYPES } from '@/lib/site'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
+
+// Impede que o texto digitado no formulário vire HTML dentro do e-mail
+const escapeHtml = (value: unknown) =>
+  String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
 
 type RateLimitInfo = {
   count: number;
@@ -57,7 +62,8 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json()
-    const { name, email, message, turnstileToken, _honeypot } = body
+    const { name, email, message, projectType, turnstileToken, _honeypot } = body
+    const safeProjectType = PROJECT_TYPES.includes(projectType) ? projectType : 'Não informado'
 
     // Honeypot check: If the hidden field is filled, it's a bot
     if (_honeypot) {
@@ -107,10 +113,11 @@ export async function POST(request: Request) {
       html: `
         <div style="font-family: sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; border: 1px solid #eaeaea; border-radius: 10px;">
           <h2 style="color: #333;">Novo Contato do Portfólio</h2>
-          <p><strong>Nome:</strong> ${name}</p>
-          <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+          <p><strong>Nome:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+          <p><strong>Quer criar:</strong> ${safeProjectType}</p>
           <div style="margin-top: 20px; padding: 15px; background-color: #f9f9f9; border-left: 4px solid #0066ff; border-radius: 4px;">
-            <p style="white-space: pre-wrap; margin: 0; color: #555; font-size: 16px;">${message}</p>
+            <p style="white-space: pre-wrap; margin: 0; color: #555; font-size: 16px;">${escapeHtml(message)}</p>
           </div>
           <p style="margin-top: 30px; font-size: 12px; color: #999;">Enviado a partir do formulário de contato do seu site.</p>
         </div>

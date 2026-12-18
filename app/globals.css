@@ -75,7 +75,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), 'Geist', sans-serif;
+  --font-sans: var(--font-archivo), 'Archivo', sans-serif;
   --font-mono: var(--font-geist-mono), 'Geist Mono', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -115,38 +115,59 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Escala tipográfica: cada tamanho tem um papel. Pesos em uso: 400, 600 e 700. */
+@theme {
+  /* Abertura */
+  --text-display: clamp(min(2rem, 8.7vw), 1.4rem + 2.4vw, 3.25rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.028em;
+  --text-display--font-weight: 700;
+  /* Título de seção */
+  --text-title: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.022em;
+  --text-title--font-weight: 700;
+  /* Nome de projeto e números */
+  --text-heading: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.018em;
+  --text-heading--font-weight: 700;
+  /* Título de cartão */
+  --text-subheading: 1.375rem;
+  --text-subheading--line-height: 1.25;
+  --text-subheading--letter-spacing: -0.012em;
+  --text-subheading--font-weight: 700;
+  /* Frase de apoio dos títulos */
+  --text-lead: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.004em;
+  /* Leitura */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  /* Legendas, rótulos e botões pequenos */
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-small--letter-spacing: 0.003em;
+  /* Listas de tecnologias */
+  --text-code: 0.8125rem;
+  --text-code--line-height: 1.75;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
 
   * {
     @apply border-border outline-ring/50;
-    /* Simple black cursor */
-    cursor: default;
   }
 
-  /* Lenis smooth scrolling base rules */
-  html.lenis, html.lenis body {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-  
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-body text-foreground;
+    font-synthesis: none;
     background: 
-      radial-gradient(ellipse 90% 60% at 50% -10%, oklch(0.20 0.1 330 / 0.25), transparent),
+      radial-gradient(ellipse 90% 60% at 50% -10%, oklch(0.22 0.09 255 / 0.3), transparent),
       radial-gradient(circle at 80% 80%, oklch(0.18 0.08 280 / 0.15), transparent),
       radial-gradient(circle at 10% 90%, oklch(0.15 0.05 250 / 0.1), transparent),
       oklch(0.06 0.01 280);
@@ -167,15 +188,33 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
   
-  main {
+  main, footer {
     position: relative;
     z-index: 2;
   }
+
+  h1, h2, h3, h4, .wide {
+    font-stretch: 112%;
+    text-wrap: balance;
+  }
+
+  p, blockquote, dd, dt, li {
+    text-wrap: pretty;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
   
   /* Global focus states and cursors */
-  a, button, [role="button"] {
+  a, button, summary, [role="button"] {
     cursor: pointer;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+                transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
                 opacity 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
   }
 
@@ -187,7 +226,6 @@
   *:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
-    border-radius: 2px;
   }
   
   /* Reduced motion support */
@@ -203,94 +241,69 @@
   }
 }
 
-/* ─────────────────────────────────────────────────────────────
-   Bouncing ball over hero name  ·  pure CSS, zero JS
-   ──────────────────────────────────────────────────────────────
-   "Matheus Damodara" = 16 chars.  Font = font-mono (Geist Mono).
-   Monospace advance ≈ 0.605 em per glyph (including the space).
-   The wrapper div carries the same font-size classes as the h1,
-   so 1em here = h1 font size → all sizing is proportional.
-
-   X travel: steps(16, end) over 16 × 220 ms = 3 520 ms
-     · from: center of char 0  = 0.5/16 × 100% = 3.125%
-     · to  : center of char 0 shifted by 16 full chars = 103.125%
-       (the "to" value is never rendered because the loop resets)
-
-   Y bounce: continuous 220 ms arc with squash & stretch.
-   ──────────────────────────────────────────────────────────── */
-
-@keyframes hero-ball-x {
-  from { left: 3.125%;   }
-  to   { left: 103.125%; }
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .site-section {
+    @apply py-20 sm:py-28;
+  }
+  .section-title {
+    @apply max-w-3xl text-title;
+  }
+  .section-lead {
+    @apply mt-4 max-w-[38rem] text-balance text-lead text-muted-foreground;
+  }
+  .btn {
+    @apply inline-flex min-h-13 items-center justify-center gap-2.5 rounded-xl px-6 text-center font-semibold;
+  }
+  .btn-small {
+    @apply min-h-11 px-4 text-small;
+  }
+  .btn-primary {
+    @apply bg-accent text-[#05080f] hover:brightness-115;
+  }
+  .btn-light {
+    @apply bg-foreground text-background hover:bg-white/85;
+  }
+  .btn-outline {
+    @apply border border-white/25 hover:border-white/60 hover:bg-white/5;
+  }
+  .link-arrow {
+    @apply inline-flex min-h-11 items-center gap-2 text-body font-semibold underline decoration-accent decoration-2 underline-offset-8 hover:text-accent;
+  }
+  .field-label {
+    @apply mb-2 block text-small font-semibold;
+  }
+  .field {
+    @apply w-full rounded-lg border border-white/35 bg-background px-4 py-3 text-body text-foreground placeholder:text-muted-foreground;
+  }
+  .choice {
+    @apply relative inline-flex min-h-11 cursor-pointer items-center rounded-full border border-white/35 px-4 text-small hover:border-white/70 has-checked:border-accent has-checked:bg-accent has-checked:text-[#05080f];
+  }
+  .choice:has(:focus-visible) {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+  .skip-link {
+    @apply fixed top-3 left-3 z-[60] -translate-y-20 rounded bg-foreground px-4 py-3 text-background focus:translate-y-0;
+  }
 }
 
-@keyframes hero-ball-y {
-  /* ground — squash (wide & flat, transform-origin: center bottom) */
-  0%   { transform: translateX(-50%) scaleX(1.4) scaleY(0.55); animation-timing-function: cubic-bezier(0.33, 0, 0.55, 1); }
-  /* leaving ground — unscquash fast */
-  12%  { transform: translateX(-50%) translateY(-0.18em) scaleX(0.85) scaleY(1.2); animation-timing-function: ease-out; }
-  /* apex — round, free-fall begins */
-  50%  { transform: translateX(-50%) translateY(-1.4em) scaleX(1) scaleY(1); animation-timing-function: ease-in; }
-  /* coming down — re-stretch slightly */
-  88%  { transform: translateX(-50%) translateY(-0.18em) scaleX(0.85) scaleY(1.2); animation-timing-function: cubic-bezier(0.33, 0, 0.55, 1); }
-  /* ground — squash again */
-  100% { transform: translateX(-50%) scaleX(1.4) scaleY(0.55); }
+/* Entrada ao rolar só com CSS: sem suporte, ou com movimento reduzido, o conteúdo já aparece pronto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
-/* Shadow on top of the h1 that grows/shrinks inversely with ball height */
-@keyframes hero-ball-shadow {
-  0%, 100% { transform: translateX(-50%) scaleX(1.6); opacity: 0.5; }
-  12%, 88% { transform: translateX(-50%) scaleX(1.2); opacity: 0.4; }
-  50%       { transform: translateX(-50%) scaleX(0.5); opacity: 0.15; }
-}
-
-.hero-ball {
-  /* geometry */
-  display: block;
-  position: absolute;
-  bottom: 100%;           /* sits just above the h1 block */
-  margin-bottom: 0.1em;   /* tiny gap between ball bottom and h1 top */
-  width:  0.42em;
-  height: 0.42em;
-  border-radius: 50%;
-  /* visual */
-  background: var(--accent);
-  box-shadow:
-    0 0 0.15em 0.06em var(--accent),
-    0 0 0.4em  0.1em  var(--accent);
-  pointer-events: none;
-  z-index: 20;
-  /* transform-origin at bottom so squash/stretch anchors correctly */
-  transform-origin: center bottom;
-  /* dual animation: X steps + continuous Y bounce */
-  animation:
-    hero-ball-x 3520ms steps(16, end) infinite,
-    hero-ball-y 220ms linear infinite;
-}
-
-/* Landing shadow — second pseudo-element using an extra span  */
-.hero-ball-shadow {
-  display: block;
-  position: absolute;
-  bottom: 100%;
-  margin-bottom: 0.04em;
-  width: 0.42em;
-  height: 0.07em;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.35;
-  filter: blur(0.05em);
-  pointer-events: none;
-  z-index: 19;
-  transform-origin: center bottom;
-  animation:
-    hero-ball-x 3520ms steps(16, end) infinite,
-    hero-ball-shadow 220ms linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-ball,
-  .hero-ball-shadow {
-    animation: none !important;
+@keyframes reveal {
+  from {
+    opacity: 0.2;
+    transform: translateY(28px);
   }
 }
