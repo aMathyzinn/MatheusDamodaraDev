@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Menu, X } from 'lucide-react'
-import { navLinks } from '@/lib/site'
+import { navLinks, WHATSAPP_DISPLAY } from '@/lib/site'
+import { WhatsAppLink } from './whatsapp-link'
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -23,7 +24,7 @@ export function Header() {
       <div className="site-container flex h-16 items-center justify-between gap-3">
         <a href="#inicio" className="flex min-h-11 items-center gap-3 font-semibold wide" onClick={close}>
           <Image src="/logo.png" alt="" width={32} height={32} className="object-contain" />
-          <span className="max-sm:sr-only">Matheus Damodara</span>
+          <span>Matheus Damodara</span>
         </a>
 
         <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
@@ -35,7 +36,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="#contato" className="btn btn-light btn-small" onClick={close}>
+          <a href="#contato" className="btn btn-light btn-small max-md:hidden" onClick={close}>
             Pedir orçamento
           </a>
           <button
@@ -51,13 +52,17 @@ export function Header() {
         </div>
       </div>
 
-      <nav id="menu-celular" aria-label="Menu" hidden={!open} className="border-t border-white/10 lg:hidden">
-        <div className="site-container flex flex-col py-3">
+      <nav id="menu-celular" aria-label="Menu" hidden={!open} className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-background lg:hidden">
+        <div className="site-container flex min-h-full flex-col pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="py-3 text-lead" onClick={close}>
+            <a key={link.href} href={link.href} className="wide border-b border-white/10 py-5 text-heading" onClick={close}>
               {link.label}
             </a>
           ))}
+          <div className="mt-auto pt-8">
+            <WhatsAppLink origin="menu-celular" className="btn btn-primary w-full">Conversar no WhatsApp</WhatsAppLink>
+            <p className="mt-3 text-center text-small tabular-nums text-muted-foreground">{WHATSAPP_DISPLAY}</p>
+          </div>
         </div>
       </nav>
     </header>

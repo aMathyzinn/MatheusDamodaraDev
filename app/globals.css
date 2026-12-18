@@ -157,6 +157,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4rem;
+    -webkit-tap-highlight-color: transparent;
   }
 
   * {
@@ -243,10 +244,11 @@
 
 @layer components {
   .site-container {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    --gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    @apply mx-auto w-full max-w-6xl px-(--gutter) sm:px-[max(2rem,env(safe-area-inset-left),env(safe-area-inset-right))];
   }
   .site-section {
-    @apply py-20 sm:py-28;
+    @apply py-14 md:py-28;
   }
   .section-title {
     @apply max-w-3xl text-title;
@@ -272,6 +274,33 @@
   .link-arrow {
     @apply inline-flex min-h-11 items-center gap-2 text-body font-semibold underline decoration-accent decoration-2 underline-offset-8 hover:text-accent;
   }
+  /* Celular: fileira que passa com o dedo e encosta nas bordas da tela */
+  .swipe {
+    @apply max-md:flex max-md:snap-x max-md:snap-mandatory max-md:items-start max-md:gap-4 max-md:overflow-x-auto;
+    @media (max-width: 47.99rem) {
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+  }
+  .swipe > * {
+    @apply max-md:shrink-0 max-md:snap-center;
+  }
+  /* Celular: passos em linha do tempo */
+  @media (max-width: 47.99rem) {
+    .timeline-step {
+      @apply relative pb-7 pl-15 last:pb-0;
+    }
+    .timeline-step:not(:last-child)::before {
+      @apply absolute top-10 bottom-0 left-5 w-px bg-accent/40 content-[''];
+    }
+    .timeline-number {
+      @apply absolute -top-1.5 left-0 grid size-10 place-items-center rounded-full border border-accent text-body font-bold;
+    }
+  }
+  .mobile-cta {
+    @apply fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-background/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300;
+  }
   .field-label {
     @apply mb-2 block text-small font-semibold;
   }
@@ -290,10 +319,27 @@
   }
 }
 
+/* Menu do celular aberto: a página atrás não rola */
+@media (max-width: 63.99rem) {
+  html:has(#menu-celular:not([hidden])) {
+    overflow: hidden;
+  }
+}
+
+/* Resposta ao toque */
+@media (hover: none) {
+  .btn:active,
+  .choice:active,
+  .tappable:active {
+    transform: scale(0.98);
+    filter: brightness(1.15);
+  }
+}
+
 /* Entrada ao rolar só com CSS: sem suporte, ou com movimento reduzido, o conteúdo já aparece pronto. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;

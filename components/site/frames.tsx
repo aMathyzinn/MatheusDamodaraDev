@@ -19,7 +19,7 @@ export function BrowserFrame({ url, children, className = '' }: { url: string; c
 export function PhoneFrame({ shot, sizes, className = '', priority }: { shot: Shot; sizes: string; className?: string; priority?: boolean }) {
   return (
     <div className={`overflow-hidden rounded-[1.25rem] border-4 border-[#2b2f39] bg-[#2b2f39] shadow-2xl shadow-black/70 ${className}`}>
-      <Image src={shot.src} alt={shot.alt} width={585} height={1266} sizes={sizes} priority={priority} className="h-auto w-full rounded-2xl" />
+      <Image src={shot.src} alt={shot.alt} width={585} height={1266} sizes={sizes} priority={priority} className="h-auto w-full rounded-2xl" draggable={false} />
     </div>
   )
 }

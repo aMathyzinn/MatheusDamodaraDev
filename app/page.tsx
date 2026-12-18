@@ -3,6 +3,7 @@ import { Footer } from '@/components/site/footer'
 import { Header } from '@/components/site/header'
 import { Hero } from '@/components/site/hero'
 import { LeadProvider } from '@/components/site/lead-context'
+import { MobileCta } from '@/components/site/mobile-cta'
 import { Needs } from '@/components/site/needs'
 import { Process } from '@/components/site/process'
 import { Projects } from '@/components/site/projects'
@@ -24,6 +25,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <MobileCta />
     </LeadProvider>
   )
 }

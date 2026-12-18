@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Archivo, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
@@ -14,6 +14,11 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   preload: false, // só aparece nas áreas técnicas, que abrem ao clicar
 });
+
+export const viewport: Viewport = {
+  viewportFit: 'cover', // libera o uso das bordas seguras do iPhone
+  themeColor: '#040509',
+}
 
 export const metadata: Metadata = {
   title: 'Matheus Damodara | Criação de sites, sistemas e aplicativos',

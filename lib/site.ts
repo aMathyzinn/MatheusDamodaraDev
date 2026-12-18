@@ -35,8 +35,38 @@ export type FeaturedProject = {
   url: string
   displayUrl: string
   shots: Shot[]
-  mobileShot: Shot
+  /** Telas em pé: galeria do celular. A primeira também aparece ao lado da janela no computador. */
+  mobileShots: Shot[]
   technical: TechnicalInfo
+}
+
+/** Projeto principal da seção. As imagens ficam em /images/cases/bilha, uma por cor. */
+export const spotlight = {
+  title: 'Bilha, uma página para vender um produto',
+  kind: 'Página de vendas, marca fictícia',
+  description:
+    'Inventei uma garrafa térmica para mostrar como apresento um produto. Criei a marca, os textos, as imagens e a página: a garrafa gira com o dedo, muda de cor e vai para a sacola.',
+  points: [
+    'Produto, preço e botão de compra já na primeira tela',
+    'Imagens do produto feitas em 3D, sem ensaio de fotos',
+    'Desenhada primeiro para o celular',
+  ],
+  url: 'https://bilha.vercel.app',
+  displayUrl: 'bilha.vercel.app',
+  colors: [
+    { id: 'goiaba', name: 'Goiaba', light: '#ffd3d6', ink: '#5e0d26', body: '#e23d53', cap: '#7a1232' },
+    { id: 'manga', name: 'Manga', light: '#ffdc85', ink: '#642004', body: '#ffa917', cap: '#d2420c' },
+    { id: 'folha', name: 'Folha', light: '#d2ebae', ink: '#0d3d29', body: '#23744f', cap: '#c4e052' },
+    { id: 'ceu', name: 'Céu', light: '#cbddff', ink: '#13286e', body: '#5b97fb', cap: '#17358f' },
+  ],
+  shots: {
+    desktop: { label: 'Início', src: '/images/cases/bilha/computador-goiaba.webp', alt: 'Página de vendas da garrafa Bilha, com preço e botão de compra' },
+    mobile: { label: 'Início', src: '/images/cases/bilha/celular-goiaba.webp', alt: 'Página de vendas da garrafa Bilha no celular' },
+  },
+  technical: {
+    summary: 'HTML, CSS e JavaScript sem framework. Garrafa em tempo real com Three.js e imagens geradas por path tracing.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'WebGL', 'Vercel'],
+  } as TechnicalInfo,
 }
 
 export const featuredProjects: FeaturedProject[] = [
@@ -60,7 +90,14 @@ export const featuredProjects: FeaturedProject[] = [
       { label: 'Vídeos e blog', src: '/images/cases/amathyzin-tutoriais.webp', alt: 'Lista de artigos do blog e de vídeos do YouTube' },
       { label: 'Início', src: '/images/cases/amathyzin-home.webp', alt: 'Página inicial do aMathyzin' },
     ],
-    mobileShot: { label: 'Celular', src: '/images/cases/amathyzin-premium-celular.webp', alt: 'Página de vendas do aMathyzin no celular' },
+    mobileShots: [
+      { label: 'Página de vendas', src: '/images/cases/amathyzin-premium-celular.webp', alt: 'Página de vendas do aMathyzin no celular' },
+      { label: 'Planos', src: '/images/cases/amathyzin-planos-celular.webp', alt: 'Planos anual e mensal, com preço e botão para o pagamento' },
+      { label: 'Pagamento', src: '/images/cases/amathyzin-checkout-celular.webp', alt: 'Resumo do pedido com total e pagamento por cartão ou Pix' },
+      { label: 'Aplicativo vendido', src: '/images/cases/amathyzin-painel-celular.webp', alt: 'Apresentação do painel do aplicativo antes da compra' },
+      { label: 'Vídeos', src: '/images/cases/amathyzin-tutoriais-celular.webp', alt: 'Lista de vídeos do YouTube dentro do site' },
+      { label: 'Início', src: '/images/cases/amathyzin-home-celular.webp', alt: 'Página inicial do aMathyzin no celular' },
+    ],
     technical: {
       summary: 'Frontend em Next.js 15 e backend em PHP com API REST, integração com Stripe e elementos 3D com Three.js.',
       tech: ['Next.js 15', 'React', 'TypeScript', 'PHP', 'Three.js', 'Stripe'],
@@ -82,7 +119,11 @@ export const featuredProjects: FeaturedProject[] = [
       { label: 'Início', src: '/images/cases/varejocode-home.webp', alt: 'Página inicial da VarejoCode, com botão de orçamento pelo WhatsApp' },
       { label: 'Soluções', src: '/images/cases/varejocode-solucoes.webp', alt: 'Seção que apresenta as soluções da VarejoCode' },
     ],
-    mobileShot: { label: 'Celular', src: '/images/cases/varejocode-home-celular.webp', alt: 'Site da VarejoCode no celular' },
+    mobileShots: [
+      { label: 'Início', src: '/images/cases/varejocode-home-celular.webp', alt: 'Site da VarejoCode no celular' },
+      { label: 'Soluções', src: '/images/cases/varejocode-solucoes-celular.webp', alt: 'Seção de soluções da VarejoCode no celular' },
+      { label: 'Projeto em destaque', src: '/images/cases/varejocode-projeto-celular.webp', alt: 'Apresentação do projeto aMathyzin no site da VarejoCode' },
+    ],
     technical: {
       summary: 'Site institucional em Next.js com animações em Framer Motion.',
       tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
